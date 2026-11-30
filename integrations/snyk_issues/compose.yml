@@ -1,7 +1,7 @@
-name: elastic-snyk
+name: elastic-snyk-issues
 
 services:
-  snyk:
+  snyk_issues:
     image: docker.elastic.co/elastic-agent/elastic-agent-wolfi:${ELASTIC_VERSION:?Set ELASTIC_VERSION to the stack version}
     restart: unless-stopped
     environment:
@@ -16,7 +16,7 @@ services:
     network_mode: host
     volumes:
       - type: bind
-        source: ./integrations/snyk/elastic-agent.yml
+        source: ./integrations/snyk_issues/elastic-agent.yml
         target: /usr/share/elastic-agent/elastic-agent.yml
         read_only: true
         bind:
