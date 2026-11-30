@@ -1,0 +1,23 @@
+name: elastic-snyk
+
+services:
+  snyk:
+    image: docker.elastic.co/elastic-agent/elastic-agent-wolfi:${ELASTIC_VERSION:?Set ELASTIC_VERSION to the stack version}
+    restart: unless-stopped
+    environment:
+      FLEET_ENROLL: "0"
+      ELASTIC_HOST: ${ELASTIC_HOST:?Set the container-side Elasticsearch URL}
+      ELASTIC_USERNAME: ${ELASTICSEARCH_USERNAME:?Set ELASTICSEARCH_USERNAME}
+      ELASTIC_PASSWORD: ${ELASTICSEARCH_PASSWORD:?Set ELASTICSEARCH_PASSWORD}
+      # Keep this version aligned with terraform.tfvars.
+      ELASTIC_INTEGRATION_SNYK_VERSION: "3.8.0"
+      SNYK_API_TOKEN: ${SNYK_API_TOKEN:?Set SNYK_API_TOKEN}
+      SNYK_ORGANIZATION_ID: ${SNYK_ORGANIZATION_ID:?Set SNYK_ORGANIZATION_ID}
+    network_mode: host
+    volumes:
+      - type: bind
+        source: ./integrations/snyk/elastic-agent.yml
+        target: /usr/share/elastic-agent/elastic-agent.yml
+        read_only: true
+        bind:
+          create_host_path: false
