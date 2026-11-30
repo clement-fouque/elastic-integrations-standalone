@@ -197,14 +197,14 @@ Currently available integrations:
 
 - [**github_issues**](integrations/github_issues): GitHub issues for one repository
 - [**github_security_advisories**](integrations/github_security_advisories): GitHub global security advisories
-- [**snyk**](integrations/snyk): Snyk issues for one organization
+- [**snyk_issues**](integrations/snyk_issues): Snyk issues for one organization
 - [**cisa_kevs**](integrations/cisa_kevs): CISA Known Exploited Vulnerabilities catalog
 - [**first_epss**](integrations/first_epss): FIRST EPSS daily exploit prediction scores
 - [**projectdiscovery**](integrations/projectdiscovery): ProjectDiscovery Cloud Platform vulnerability findings
 - [**qualys_was**](integrations/qualys_was): Qualys Web Application Scanning vulnerability findings
 - [**qualys_vmdr_knowledge_base**](integrations/qualys_vmdr_knowledge_base): Qualys VMDR Knowledge Base
 
-To deploy `snyk`, set the secret `SNYK_API_TOKEN` and required `SNYK_ORGANIZATION_ID` in your Git-ignored `.env`, then run `make deploy-local INTEGRATION=snyk`. Never commit real tokens or organization IDs. The standalone configuration is based on the upstream Snyk `3.8.0` issues stream: it uses API-token authentication against `https://api.snyk.io/`, polls every 15 minutes, includes all five severity levels (`critical`, `high`, `medium`, `low`, `info`) and both `open` and `resolved` statuses, and enables related-project fetching. Only issues are collected; audit logs are not enabled. With no initial lookback filter, the first run collects all matching issues; subsequent polls use the upstream update cursor.
+To deploy `snyk_issues`, set the secret `SNYK_API_TOKEN` and required `SNYK_ORGANIZATION_ID` in your Git-ignored `.env`, then run `make deploy-local INTEGRATION=snyk_issues`. Never commit real tokens or organization IDs. The standalone configuration is based on the upstream Snyk `3.8.0` issues stream: it uses API-token authentication against `https://api.snyk.io/`, polls every 15 minutes, includes all five severity levels (`critical`, `high`, `medium`, `low`, `info`) and both `open` and `resolved` statuses, and enables related-project fetching. Only issues are collected; audit logs are not enabled. With no initial lookback filter, the first run collects all matching issues; subsequent polls use the upstream update cursor.
 
 To deploy `projectdiscovery`, set `TF_VAR_projectdiscovery_slack_webhook_url` in your Git-ignored `.env`. OpenTofu creates the **ProjectDiscovery Slack** Kibana connector for future notifications; no workflows or detection rules are installed.
 
