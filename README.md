@@ -200,13 +200,14 @@ Currently available integrations:
 - [**snyk_issues**](integrations/snyk_issues): Snyk issues for one organization
 - [**cisa_kevs**](integrations/cisa_kevs): CISA Known Exploited Vulnerabilities catalog
 - [**first_epss**](integrations/first_epss): FIRST EPSS daily exploit prediction scores
-- [**projectdiscovery**](integrations/projectdiscovery): ProjectDiscovery Cloud Platform vulnerability findings
+- [**projectdiscovery_vulnerability**](integrations/projectdiscovery_vulnerability): ProjectDiscovery Cloud Platform vulnerability findings
+- [**projectdiscovery_asset**](integrations/projectdiscovery_asset): ProjectDiscovery Cloud Platform asset inventory
 - [**qualys_was**](integrations/qualys_was): Qualys Web Application Scanning vulnerability findings
 - [**qualys_vmdr_knowledge_base**](integrations/qualys_vmdr_knowledge_base): Qualys VMDR Knowledge Base
 
 To deploy `snyk_issues`, set the secret `SNYK_API_TOKEN` and required `SNYK_ORGANIZATION_ID` in your Git-ignored `.env`, then run `make deploy-local INTEGRATION=snyk_issues`. Never commit real tokens or organization IDs. The standalone configuration is based on the upstream Snyk `3.8.0` issues stream: it uses API-token authentication against `https://api.snyk.io/`, polls every 15 minutes, includes all five severity levels (`critical`, `high`, `medium`, `low`, `info`) and both `open` and `resolved` statuses, and enables related-project fetching. Only issues are collected; audit logs are not enabled. With no initial lookback filter, the first run collects all matching issues; subsequent polls use the upstream update cursor.
 
-To deploy `projectdiscovery`, set `TF_VAR_projectdiscovery_slack_webhook_url` in your Git-ignored `.env`. OpenTofu creates the **ProjectDiscovery Slack** Kibana connector for future notifications; no workflows or detection rules are installed.
+To deploy `projectdiscovery_vulnerability` or `projectdiscovery_asset`, set `PROJECTDISCOVERY_API_KEY` and `TF_VAR_projectdiscovery_slack_webhook_url` in your Git-ignored `.env`. Both use the optional `PROJECTDISCOVERY_TEAM_ID`; without it, the API uses the key owner's personal workspace. OpenTofu creates a distinct Slack connector for each configuration; no workflows or detection rules are installed. The asset stream polls hourly, starting with a 720-hour lookback and batches of 100.
 
 To deploy `qualys_was`, set `QUALYS_WAS_API_URL` to the complete Qualys API base URL, along with `QUALYS_WAS_USERNAME` and `QUALYS_WAS_PASSWORD`, in your Git-ignored `.env`. The standalone policy retains the package defaults: 24-hour initial lookback and polling, with information-gathered, sensitive-content, and verbose results enabled.
 
