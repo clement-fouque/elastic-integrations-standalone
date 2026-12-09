@@ -1,7 +1,7 @@
 .PHONY: check-integration stack-restart tofu-init tofu-plan tofu-apply agent-restart deploy-local
 .NOTPARALLEL: deploy-local
 
-version ?= 9.5.5
+version ?= 9.6.0
 export INTEGRATION
 
 check-integration:

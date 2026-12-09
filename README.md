@@ -18,7 +18,7 @@ No Fleet agent policy, enrollment or integration policy is created.
 
 | Tool or component | Version |
 | --- | --- |
-| Elasticsearch/Kibana and standalone Agent | 9.5.5 |
+| Elasticsearch/Kibana and standalone Agent | 9.6.0 |
 | Elastic provider | 0.16.5 |
 | OpenTofu | >= 1.9, < 2 |
 | [elastic-package](https://github.com/elastic/elastic-package) | Optional, used by `make stack-restart` |
@@ -75,7 +75,7 @@ ELASTICSEARCH_ENDPOINTS=https://localhost:9200
 ELASTICSEARCH_USERNAME=elastic
 ELASTICSEARCH_PASSWORD=your-password
 KIBANA_ENDPOINT=https://localhost:5601
-ELASTIC_VERSION=9.5.5
+ELASTIC_VERSION=9.6.0
 ELASTIC_HOST=https://localhost:9200
 ```
 
@@ -106,7 +106,7 @@ This command will:
 Each target can also be run on its own, for example `make tofu-plan INTEGRATION=github_issues`. To restart a local `elastic-package` stack:
 
 ```bash
-make stack-restart version=9.5.5
+make stack-restart version=9.6.0
 ```
 
 ### Loading Data Before the Agent
