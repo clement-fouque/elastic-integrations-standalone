@@ -53,8 +53,8 @@ inputs:
           burst: 1
         max_executions: 30000
         state:
-          api_key: ${env.PROJECTDISCOVERY_VULNERABILITY_API_KEY}
-          team_id: ${env.PROJECTDISCOVERY_VULNERABILITY_TEAM_ID}
+          api_key: ${env.PROJECTDISCOVERY_API_KEY}
+          team_id: ${env.PROJECTDISCOVERY_TEAM_ID}
           batch_size: 100
           initial_interval: 720h
           severity:

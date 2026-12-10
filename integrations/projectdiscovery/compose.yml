@@ -1,7 +1,7 @@
-name: elastic-projectdiscovery_asset
+name: elastic-projectdiscovery
 
 services:
-  projectdiscovery_asset:
+  projectdiscovery:
     image: docker.elastic.co/elastic-agent/elastic-agent-wolfi:${ELASTIC_VERSION:?Set ELASTIC_VERSION to the stack version}
     restart: unless-stopped
     environment:
@@ -10,13 +10,13 @@ services:
       ELASTIC_USERNAME: ${ELASTICSEARCH_USERNAME:?Set ELASTICSEARCH_USERNAME}
       ELASTIC_PASSWORD: ${ELASTICSEARCH_PASSWORD:?Set ELASTICSEARCH_PASSWORD}
       # Keep this version aligned with terraform.tfvars.
-      ELASTIC_INTEGRATION_PROJECTDISCOVERY_VERSION: "0.2.0"
-      PROJECTDISCOVERY_ASSET_API_KEY: ${PROJECTDISCOVERY_ASSET_API_KEY:?Set PROJECTDISCOVERY_ASSET_API_KEY}
-      PROJECTDISCOVERY_ASSET_TEAM_ID: ${PROJECTDISCOVERY_ASSET_TEAM_ID-}
+      ELASTIC_INTEGRATION_PROJECTDISCOVERY_VERSION: "0.1.0"
+      PROJECTDISCOVERY_API_KEY: ${PROJECTDISCOVERY_API_KEY:?Set PROJECTDISCOVERY_API_KEY}
+      PROJECTDISCOVERY_TEAM_ID: ${PROJECTDISCOVERY_TEAM_ID-}
     network_mode: host
     volumes:
       - type: bind
-        source: ./integrations/projectdiscovery_asset/elastic-agent.yml
+        source: ./integrations/projectdiscovery/elastic-agent.yml
         target: /usr/share/elastic-agent/elastic-agent.yml
         read_only: true
         bind:
