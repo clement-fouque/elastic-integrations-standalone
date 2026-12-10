@@ -37,7 +37,7 @@ inputs:
           dataset: projectdiscovery.asset
           type: logs
         config_version: 2
-        interval: 1h
+        interval: 15m
         resource.tracer:
           enabled: false
           filename: "../../logs/cel/http-request-trace-*.ndjson"
