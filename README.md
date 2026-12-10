@@ -201,12 +201,15 @@ Currently available integrations:
 - [**cisa_kevs**](integrations/cisa_kevs): CISA Known Exploited Vulnerabilities catalog
 - [**first_epss**](integrations/first_epss): FIRST EPSS daily exploit prediction scores
 - [**projectdiscovery_vulnerability**](integrations/projectdiscovery_vulnerability): ProjectDiscovery Cloud Platform vulnerability findings
+- [**projectdiscovery_asset**](integrations/projectdiscovery_asset): ProjectDiscovery Cloud Platform asset inventory
 - [**qualys_was**](integrations/qualys_was): Qualys Web Application Scanning vulnerability findings
 - [**qualys_vmdr_knowledge_base**](integrations/qualys_vmdr_knowledge_base): Qualys VMDR Knowledge Base
 
 To deploy `snyk_issues`, set the secret `SNYK_API_TOKEN` and required `SNYK_ORGANIZATION_ID` in your Git-ignored `.env`, then run `make deploy-local INTEGRATION=snyk_issues`. Never commit real tokens or organization IDs. The standalone configuration is based on the upstream Snyk `3.8.0` issues stream: it uses API-token authentication against `https://api.snyk.io/`, polls every 15 minutes, includes all five severity levels (`critical`, `high`, `medium`, `low`, `info`) and both `open` and `resolved` statuses, and enables related-project fetching. Only issues are collected; audit logs are not enabled. With no initial lookback filter, the first run collects all matching issues; subsequent polls use the upstream update cursor.
 
 To deploy `projectdiscovery_vulnerability`, set `PROJECTDISCOVERY_VULNERABILITY_API_KEY` (required), `PROJECTDISCOVERY_VULNERABILITY_TEAM_ID` (optional) and `TF_VAR_projectdiscovery_vulnerability_slack_webhook_url` in your Git-ignored `.env`, then run `make deploy-local INTEGRATION=projectdiscovery_vulnerability`. The Fleet package is still `projectdiscovery` (version 0.2.0). OpenTofu creates the **ProjectDiscovery Vulnerability Slack** Kibana connector for future notifications; no workflows or detection rules are installed.
+
+To deploy `projectdiscovery_asset`, set `PROJECTDISCOVERY_ASSET_API_KEY` (required), `PROJECTDISCOVERY_ASSET_TEAM_ID` (optional) and `TF_VAR_projectdiscovery_asset_slack_webhook_url` in your Git-ignored `.env`, then run `make deploy-local INTEGRATION=projectdiscovery_asset`. It collects the `projectdiscovery.asset` data stream (hourly, 720h initial lookback) from the same Fleet package `projectdiscovery` (version 0.2.0). It is a separate workspace from `projectdiscovery_vulnerability`, with its own credentials and Slack webhook; both install the same package version, so keep their `terraform.tfvars` versions aligned. OpenTofu creates the **ProjectDiscovery Asset Slack** Kibana connector; no workflows or detection rules are installed.
 
 To deploy `qualys_was`, set `QUALYS_WAS_API_URL` to the complete Qualys API base URL, along with `QUALYS_WAS_USERNAME` and `QUALYS_WAS_PASSWORD`, in your Git-ignored `.env`. The standalone policy retains the package defaults: 24-hour initial lookback and polling, with information-gathered, sensitive-content, and verbose results enabled.
 
