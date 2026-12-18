@@ -55,7 +55,7 @@ variable "rules" {
       (contains(keys(rule), "actions") ? alltrue([
         for action in rule.actions :
         can(keys(action)) &&
-        length(setsubtract(keys(action), ["group", "id", "action_type_id", "params", "frequency"])) == 0 &&
+        length(setsubtract(keys(action), ["group", "id", "action_type_id", "params", "frequency", "alertsFilter"])) == 0 &&
         alltrue([for key in ["id", "action_type_id", "params"] : contains(keys(action), key)]) &&
         contains(keys(var.connector_ids), action.id) &&
         can(keys(action.params)) &&
@@ -64,6 +64,13 @@ variable "rules" {
           length(setsubtract(keys(action.frequency), ["summary", "notifyWhen", "throttle"])) == 0 &&
           alltrue([for key in ["summary", "notifyWhen", "throttle"] : contains(keys(action.frequency), key)]) &&
           try(action.frequency.throttle != null && can(tostring(action.frequency.throttle)), false)
+        ) : true) &&
+        (contains(keys(action), "alertsFilter") ? (
+          can(keys(action.alertsFilter)) &&
+          length(setsubtract(keys(action.alertsFilter), ["query"])) == 0 &&
+          can(keys(action.alertsFilter.query)) &&
+          length(setsubtract(keys(action.alertsFilter.query), ["kql"])) == 0 &&
+          try(can(tostring(action.alertsFilter.query.kql)), false)
         ) : true)
       ]) : true) &&
       (contains(keys(rule), "threat") ? alltrue([
