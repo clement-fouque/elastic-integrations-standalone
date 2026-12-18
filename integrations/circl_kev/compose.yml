@@ -1,7 +1,7 @@
-name: elastic-circl
+name: elastic-circl_kev
 
 services:
-  circl:
+  circl_kev:
     image: docker.elastic.co/elastic-agent/elastic-agent-wolfi:${ELASTIC_VERSION:?Set ELASTIC_VERSION to the stack version}
     restart: unless-stopped
     environment:
@@ -14,7 +14,7 @@ services:
     network_mode: host
     volumes:
       - type: bind
-        source: ./integrations/circl/elastic-agent.yml
+        source: ./integrations/circl_kev/elastic-agent.yml
         target: /usr/share/elastic-agent/elastic-agent.yml
         read_only: true
         bind:
