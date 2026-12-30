@@ -64,6 +64,9 @@ resource "elasticstack_kibana_security_detection_rule" "this" {
         summary     = action.frequency.summary
         throttle    = action.frequency.throttle
       }
+      alerts_filter = try(action.alertsFilter, null) == null ? null : {
+        query = { kql = action.alertsFilter.query.kql }
+      }
     }
   ]
 

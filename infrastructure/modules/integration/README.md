@@ -44,7 +44,9 @@ Rules may also contain the API's `actions` array with `group`, `id`,
 non-null `throttle` such as `rule`, `no_actions`, or `1h`). Unlike the API, an
 action `id` is the filename stem of a connector in the same integration; the
 module resolves it to the Kibana connector ID and creates connectors before
-rules. Unknown connector stems are rejected.
+rules. Unknown connector stems are rejected. An action may also set
+`alertsFilter: {"query": {"kql": "..."}}` to notify only for alerts matching a
+KQL query (applies to summary actions).
 
 `connectors/*.json` bodies follow the Kibana create connector API with only
 `connector_type_id`, `name`, and an optional `config` object, adapted to
